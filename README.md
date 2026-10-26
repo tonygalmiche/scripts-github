@@ -20,6 +20,8 @@ Sur un serveur, les liens peuvent aussi être créés dans `/usr/local/bin`.
 - `ADDONS_DIR` : dossier d'addons d'Odoo (à mettre dans l'`addons_path`),
   où sont créés les liens (relatifs) vers les modules des clones.
 
+Les deux dossiers doivent exister : les scripts ne les créent pas (`mkdir -p` avant le premier lancement).
+
 ## clone-module.sh
 
 Clone un dépôt à une branche donnée et crée un lien vers le module demandé.
@@ -41,6 +43,15 @@ clone-pr https://github.com/OCA/reporting-engine/pull/1203
 Résultat : le clone `DEPOTS_DIR/reporting-engine-pr1203/` (branche `pr-1203`) et un lien dans `ADDONS_DIR` par module modifié.
 
 Utilise l'API Github : définir `GITHUB_TOKEN` évite la limite de l'API non authentifiée.
+
+## installation-modules-fromtome-oca.sh
+
+Récupère avec `clone-module.sh` les 18 modules OCA de Fromtome (ordres de paiement LCR / SEPA,
+DEB, SIRET), à la branche demandée : `19.0` pour analyser leur portage, `20.0` quand ils y seront.
+
+```bash
+./installation-modules-fromtome-oca.sh <branche:19.0|20.0>
+```
 
 ## installation-modules-facturation-electronique.sh
 
