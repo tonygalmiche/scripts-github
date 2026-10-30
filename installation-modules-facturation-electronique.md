@@ -47,7 +47,7 @@ addons_path = /opt/odoo18/addons,/opt/addons,/opt/addons/facturation-electroniqu
 su odoo
 /opt/scripts-github/installation-modules-facturation-electronique.sh 1
 # Dans ~/.local, lu par le service Odoo (User=odoo)
-pip install --user --break-system-packages 'factur-x>=7.5' 'python-stdnum'
+pip install --user --break-system-packages 'factur-x>=7.9' 'python-stdnum'
 exit
 ```
 
@@ -151,7 +151,7 @@ Sur la VM (`odoo`) : ajouter `/media/sf_dev_odoo/18.0/facturation-electronique` 
 
 ```bash
 # Librairies : --upgrade sur factur-x seulement (pas sur python-stdnum)
-pip install --user --break-system-packages --upgrade 'factur-x>=7.5'
+pip install --user --break-system-packages --upgrade 'factur-x>=7.9'
 python3 /opt/odoo18/odoo-bin -c /etc/odoo/<base>.conf -d <base> -i l10n_fr_account_invoice_en16931 --stop-after-init
 ```
 
