@@ -55,31 +55,27 @@ DEB, SIRET), à la branche demandée : `19.0` pour analyser leur portage, `20.0`
 
 ## installation-modules-facturation-electronique.sh
 
-Récupère avec `clone-module.sh` les modules OCA/Akretion de la facturation électronique (Odoo 18.0),
-selon le cas d'installation :
+Récupère avec `clone-module.sh` les modules OCA/Akretion de la facturation électronique,
+selon la version d'Odoo et le cas d'installation :
 
 ```bash
-./installation-modules-facturation-electronique.sh <cas:1|2|3>
+./installation-modules-facturation-electronique.sh <version:16|18> <cas:1|2|3>
 ```
 
+- version `16` ou `18` (branches `16.0` / `18.0`) ; `20` : non disponible pour le moment ;
 - `1` : génération Factur-X/EN16931, sans envoi sur la PA ;
 - `2` : cas 1 + envoi de la facture sur la PA ;
 - `3` : cas 2 + réception des factures fournisseurs depuis la PA.
 
-Un module n'est pas encore dans une branche `18.0` : il est pris sur une branche d'un fork
-Akretion, en attente de fusion dans OCA (une branche de PR peut encore changer, être
-réécrite ou supprimée avant la fusion) :
+Modules propres à la version (cas 1) : `account_payment_mode` et `account_payment_partner` en 16.0 ;
+`l10n_fr_siret_account` et `account_payment_method_base` en 18.0.
 
-| Module (cas) | Branche (PR OCA) |
-|---|---|
-| `l10n_fr_account_invoice_import` (cas 3) | `akretion/l10n-france` `18-add-l10n_fr_account_invoice_import` ([l10n-france#810](https://github.com/OCA/l10n-france/pull/810)) |
+Tous les modules sont pris sur les branches officielles (OCA et `akretion/fr-einvoicing`), plus aucun
+fork de PR depuis le 03/12/2026.
 
-Une fois la PR fusionnée, remplacer la ligne du module dans le script par la branche `18.0` du dépôt OCA.
+Le script exporte `VERSION` (ex. `18.0`) : `config.sh` peut s'en servir pour avoir des dossiers par
+version sur un même poste (voir `config.exemple.sh`).
 
-> **Avertissement sur le cas 3** : depuis le 10/10/2026, `l10n_fr_einvoicing_import`
-> (`akretion/fr-einvoicing` 18.0) dépend de `l10n_fr_account_invoice_import`, qui n'existe
-> que dans la PR [l10n-france#810](https://github.com/OCA/l10n-france/pull/810), non fusionnée.
-> Le cas 3 repose donc sur du code en cours de développement. Les deux modules sont en
+> Les modules `l10n_fr_einvoicing_import` et `l10n_fr_account_invoice_import` (cas 3) sont en
 > `auto_install` : ils s'installent avec la dernière de leurs dépendances, mais pas lors
 > de la mise à jour de la liste des applications.
-> Ce module n'est utilisé que par le cas 3.
